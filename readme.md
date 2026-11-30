@@ -28,7 +28,9 @@ create_UVIT_PSF/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py               # Environment setups & Matplotlib styling
-│   └── uvit_psf_pipeline.py    # Main PSF extraction & fitting pipeline
+│   └── psf_pipeline.py         # Main PSF extraction & fitting pipeline
+├── tests/
+│   └── test_psf_pipeline.py    # Offline unit tests (band detection & Moffat+Exp fit)
 ├── main.py                     # Command-line entry point
 ├── .gitignore                  # Git ignore definitions
 ├── requirements.txt            # Python dependencies
@@ -41,7 +43,7 @@ create_UVIT_PSF/
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/PSF.git
+git clone https://github.com/human1sh/create_UVIT_PSF.git
 cd create_UVIT_PSF
 ```
 
@@ -89,6 +91,14 @@ python main.py --filename data/F148W_RD=217.532,63.855/F148W_RD=217.532,63.855.f
 | `--data_dir` | `str` | `data/` | Directory containing input data folders. |
 | `--output_dir` | `str` | `output/` | Directory where accepted PSFs and plots are saved. |
 | `--size` | `int` | `81` | Cutout side length in pixels for candidate stars. |
+| `--non-interactive` | `flag` | `False` | Disable interactive Matplotlib windows and prompts. |
+| `--auto-accept` | `flag` | `False` | Auto-save all fitted PSF candidates when `--non-interactive` is set. |
+
+Run offline unit tests with:
+
+```bash
+pytest -v
+```
 
 ---
 

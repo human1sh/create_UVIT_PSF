@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--data_dir", type=str, default=default_data_dir, help="Directory containing the input FITS image.")
     parser.add_argument("--output_dir", type=str, default=default_output_dir, help="Directory to save selected PSFs.")
     parser.add_argument("--size", type=int, default=81, help="Cutout size in pixels for candidate stars.")
+    parser.add_argument("--non-interactive", action="store_true", help="Disable interactive plots and terminal prompts.")
+    parser.add_argument("--auto-accept", action="store_true", help="Automatically save all valid PSF candidates in non-interactive mode.")
     args = parser.parse_args()
 
     # Resolution logic for nested subdirectories and absolute/relative paths
@@ -34,7 +36,13 @@ def main():
     if not os.path.exists(fits_path):
         raise FileNotFoundError(f"Could not locate FITS image file at '{fits_path}'")
     setup_environment()
-    process_uvit_image(fits_path=fits_path, output_dir=args.output_dir, cutout_size=args.size)
+    process_uvit_image(
+        fits_path=fits_path,
+        output_dir=args.output_dir,
+        cutout_size=args.size,
+        interactive=not args.non_interactive,
+        auto_accept=args.auto_accept,
+    )
 
 
 if __name__ == "__main__":
