@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use create_UVIT_PSF in your research or engineering workflows, please cite it as below."
+type: software
+title: "create_UVIT_PSF: Automated AstroSat/UVIT Empirical PSF Modeling Pipeline"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/human1sh/create_UVIT_PSF"
+authors:
+  - family-names: Bhisikar
+    given-names: Himanshu Abhay
+    orcid: "https://orcid.org/0000-0001-9477-1057"
