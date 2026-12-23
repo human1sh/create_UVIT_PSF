@@ -1,6 +1,6 @@
 # UVIT PSF Extractor (`create_UVIT_PSF`)
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![Astropy](https://img.shields.io/badge/Astropy-AstroSat%20UVIT-ff6900.svg)](https://www.astropy.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![Astropy](https://img.shields.io/badge/Astropy-AstroSat%20UVIT-ff6900.svg)](https://www.astropy.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Case Study](https://img.shields.io/badge/Case%20Study-human1sh.github.io-d4953a.svg)](https://human1sh.github.io/projects/create-uvit-psf/)
 
 An automated Python pipeline built to extract, analyze, and select Point Spread Functions (PSFs) from **UVIT (Ultra Violet Imaging Telescope)** FUV and NUV FITS images. The tool queries the **Gaia DR3** catalog for field star coordinates, extracts 2D cutouts, performs 1D isophotal fitting using a combined **Moffat + Exponential profile**, and provides an interactive visual environment for reviewing and selecting high-quality PSF candidates.
 
